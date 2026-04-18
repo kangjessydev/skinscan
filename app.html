@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkinScan — AI Skincare</title>
+  <meta name="description" content="Analisa kulit wajah dengan AI, rekomendasi produk personal, dan komunitas skincare terbaik.">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="is-app">
+  <div class="app-shell">
+
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="app-sidebar" id="appSidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </div>
+        <p class="sidebar-logo-text">SkinScan</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="sidebar-section-label">Main Menu</p>
+        <button class="sidebar-item active" onclick="navigate('home')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Beranda
+        </button>
+        <button class="sidebar-item" onclick="navigate('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          Dashboard & Skor
+        </button>
+        <button class="sidebar-item" onclick="navigate('diary')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          Jurnal Skincare
+        </button>
+        <button class="sidebar-item" onclick="navigate('shelf')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path></svg>
+          Rak Virtual
+        </button>
+        <button class="sidebar-item" onclick="navigate('progress')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+          Progres Kulit
+        </button>
+        <button class="sidebar-item" onclick="navigate('scan-face')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Scan Wajah
+        </button>
+        <button class="sidebar-item" onclick="navigate('scan-ingredients')">
+          <svg viewBox="0 0 24 24" fill="none" class="sb-icon" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Scan Ingredients
+        </button>
+        <button class="sidebar-item" onclick="navigate('scan-makeup')">
+          <svg viewBox="0 0 24 24" fill="none" class="sb-icon" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 12 2.1 7.1"/><path d="M12 12l9.9 4.9"/></svg>
+          Scan Makeup
+        </button>
+
+        <p class="sidebar-section-label" style="margin-top:12px">Explore</p>
+        <button class="sidebar-item" onclick="navigate('community')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Komunitas <span class="sb-badge">9+</span>
+        </button>
+        <button class="sidebar-item" onclick="navigate('marketplace')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Marketplace
+        </button>
+        <button class="sidebar-item" onclick="navigate('daily-tips')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Tips Harian
+        </button>
+
+        <p class="sidebar-section-label" style="margin-top:12px">Help & Support</p>
+        <button class="sidebar-item" onclick="navigate('chatbot')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Tanya SkinBot AI
+        </button>
+      </nav>
+
+      <div class="sidebar-user" onclick="navigate('profile')">
+        <div class="sidebar-user-avatar">SR</div>
+        <div class="sidebar-user-info">
+          <p class="sidebar-user-name">Siti Rahayu</p>
+          <p class="sidebar-user-skin">Kulit Kombinasi</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- TOP BAR -->
+    <div class="top-bar" id="topBar">
+      <div id="topBarLeft" class="flex items-center">
+        <div class="app-greeting">
+          <div class="greeting-avatar">SR</div>
+          <div>
+            <p class="greeting-name">Siti Rahayu</p>
+            <p class="greeting-sub">Selamat datang</p>
+          </div>
+        </div>
+      </div>
+      <div class="top-bar-actions" style="align-items: center; gap: 12px;">
+        <button id="themeIcon" onclick="toggleTheme()" style="background:none;border:none;color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;width:32px;height:32px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+        </button>
+        <div class="coin-badge" title="Top Up Koin" onclick="navigate('premium')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+          <span id="coinBalanceText">150</span>
+        </div>
+        <button class="top-bar-icon" id="notifBtn" onclick="showNotifPanel()" title="Notifikasi">
+          <div class="notif-dot"></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+        <button class="top-bar-icon" title="Keranjang" onclick="navigate('cart')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content" id="pageContent">
+      <!-- Loaded dynamically by app.js -->
+    </div>
+
+    <!-- DESKTOP RIGHT PANEL -->
+    <aside class="right-panel" id="rightPanel">
+      <div class="rp-top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Today, 17 Apr
+      </div>
+
+      <div class="rp-widget">
+        <p class="rp-widget-title">Ringkasan AI</p>
+        <div class="rp-score-card">
+          <p class="rp-score-num">74</p>
+          <p class="rp-score-label">Skor Kulit Wajah</p>
+          <div class="rp-score-bar"><div class="rp-score-bar-fill" style="width:74%"></div></div>
+        </div>
+        <div class="rp-stat-row">
+          <div class="rp-stat-left"><div class="rp-stat-dot" style="background:var(--info)"></div> Hidrasi</div>
+          <p class="rp-stat-val">52%</p>
+        </div>
+        <div class="rp-stat-row">
+          <div class="rp-stat-left"><div class="rp-stat-dot" style="background:var(--success)"></div> Skin Barrier</div>
+          <p class="rp-stat-val">81%</p>
+        </div>
+      </div>
+
+      <div class="rp-widget">
+        <p class="rp-widget-title">Tips Fokus Hari Ini</p>
+        <div class="rp-tip-row">
+          <div class="rp-tip-icon" style="background:var(--warning-bg);color:var(--warning)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+          </div>
+          <div>
+            <p class="rp-tip-label">UV Index Tinggi (8)</p>
+            <p class="rp-tip-desc">Gunakan SPF 50+ dan hidrasi ekstra siang ini.</p>
+          </div>
+        </div>
+        <div class="rp-tip-row" style="border:none">
+          <div class="rp-tip-icon" style="background:var(--info-bg);color:var(--info)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/></svg>
+          </div>
+          <div>
+            <p class="rp-tip-label">Hidrasi Rendah</p>
+            <p class="rp-tip-desc">Gunakan hydrating toner untuk rutinitas malam.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rp-widget" style="flex:1">
+        <p class="rp-widget-title">Notifikasi Terbaru</p>
+        <div class="rp-notif-row">
+          <div class="rp-notif-dot"></div>
+          <div>
+            <p class="rp-notif-title">Postinganmu disukai</p>
+            <p class="rp-notif-desc">Ada 12 orang menyukai review kamu.</p>
+            <p class="rp-notif-time">1j lalu</p>
+          </div>
+        </div>
+        <div class="rp-notif-row">
+          <div class="rp-notif-dot read"></div>
+          <div>
+            <p class="rp-notif-title">Pembaruan Skor Kulit</p>
+            <p class="rp-notif-desc">Skor akhir minggumu membaik +5 poin!</p>
+            <p class="rp-notif-time">1 hari lalu</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- BOTTOM NAV (Mobile) -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" id="nav-home" onclick="navigate('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Beranda</span>
+      </button>
+      <button class="nav-item" id="nav-community" onclick="navigate('community')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Komunitas</span>
+      </button>
+      <button class="nav-item nav-scan" id="nav-scan" onclick="openScanOptions()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M4 7V5a2 2 0 0 1 2-2h2"/><path d="M16 3h2a2 2 0 0 1 2 2v2"/><path d="M20 17v2a2 2 0 0 1-2 2h-2"/><path d="M8 21H6a2 2 0 0 1-2-2v-2"/>
+          <line x1="4" y1="12" x2="20" y2="12" stroke="rgba(255,255,255,0.4)" stroke-dasharray="2 2" stroke-width="1.5" />
+          <circle cx="12" cy="12" r="2"/>
+        </svg>
+      </button>
+      <button class="nav-item" id="nav-market" onclick="navigate('marketplace')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span>Market</span>
+      </button>
+      <button class="nav-item" id="nav-profile" onclick="navigate('profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Profil</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- NOTIF OVERLAY -->
+  <div class="notif-overlay" id="notifOverlay" onclick="hideNotifPanel()"></div>
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-panel-header">
+      <h3>Notifikasi</h3>
+      <button onclick="hideNotifPanel()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="notif-list">
+      <div class="notif-item notif-unread">
+        <div class="notif-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+        </div>
+        <div class="notif-info">
+          <p class="notif-title">UV Index Tinggi Hari Ini!</p>
+          <p class="notif-desc">Jangan lupa pakai sunscreen SPF 50+. UV Index saat ini: 8/10</p>
+          <p class="notif-time">2 menit lalu</p>
+        </div>
+      </div>
+      <div class="notif-item notif-unread">
+        <div class="notif-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div class="notif-info">
+          <p class="notif-title">Postinganmu Disukai</p>
+          <p class="notif-desc">Anis Nurhidayah menyukai ulasan produkmu</p>
+          <p class="notif-time">1 jam lalu</p>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <div class="notif-info">
+          <p class="notif-title">Produk Siap Dikirim</p>
+          <p class="notif-desc">Hydra-Boost Serum telah meninggalkan gudang</p>
+          <p class="notif-time">3 jam lalu</p>
+        </div>
+      </div>
+      <div class="notif-item">
+        <div class="notif-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="notif-info">
+          <p class="notif-title">Skor Kulitmu Naik!</p>
+          <p class="notif-desc">Skor kesehatan kulit naik dari 69 ke 74. Pertahankan!</p>
+          <p class="notif-time">1 hari lalu</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Scripts -->
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/scan-face.js"></script>
+  <script src="js/pages/scan-ingredients.js"></script>
+  <script src="js/pages/scan-makeup.js"></script>
+  <script src="js/pages/community.js"></script>
+  <script src="js/pages/marketplace.js"></script>
+  <script src="js/pages/profile.js"></script>
+  <script src="js/pages/chatbot.js"></script>
+  <script src="js/pages/daily-tips.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+  
+  <!-- New Pages -->
+  <script src="js/pages/diary.js"></script>
+  <script src="js/pages/shelf.js"></script>
+  <script src="js/pages/progress.js"></script>
+  <script src="js/pages/premium.js"></script>
+  <script src="js/pages/history.js"></script>
+
+  <!-- App Core (Router) -->
+  <script src="js/app.js"></script>
+</body>
+</html>
